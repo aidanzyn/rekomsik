@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Playlist Musik Favorit</title>
+   <style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #121212;   /* background utama */
+        text-align: center;
+        padding: 30px;
+        color: #eaeaea;
+    }
+
+    h2 {
+        color: #1db954;
+    }
+
+    .box {
+        background: #1e1e1e;   /* kotak konten */
+        padding: 20px;
+        border-radius: 12px;
+        width: 340px;
+        margin: auto;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    }
+
+    select, button {
+        padding: 8px;
+        width: 100%;
+        margin-top: 10px;
+        background: #2a2a2a;
+        color: white;
+        border: 1px solid #333;
+        border-radius: 6px;
+    }
+
+    button {
+        background: #1db954;
+        border: none;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #17a44a;
+    }
+
+    iframe {
+        margin-top: 10px;
+        border-radius: 8px;
+    }
+</style>
+
+</head>
+<body>
+
+<h2>🎧 Playlist Musik Berdasarkan Mood</h2>
+
+<div class="box">
+    <p>Pilih mood kamu:</p>
+
+    <select id="mood">
+        <option value="">-- Pilih Mood --</option>
+        <option value="tenang">Tenang / Galau</option>
+        <option value="nostalgia">Nostalgia</option>
+        <option value="semangat">Semangat</option>
+    </select>
+
+    <button onclick="tampilkan()">Tampilkan Lagu</button>
+
+    <div id="hasil"></div>
+    <div id="lagu"></div>
+</div>
+
+<script>
+function tampilkan() {
+    let mood = document.getElementById("mood").value;
+    let hasil = document.getElementById("hasil");
+    let lagu = document.getElementById("lagu");
+
+    if (mood === "tenang") {
+        hasil.innerHTML = "<b>Tenang / Galau</b>";
+        lagu.innerHTML = `
+        <p>Let It Be – The Beatles</p>
+        <iframe width="300" height="170" src="https://www.youtube.com/embed/QDYfEBY9NM4"></iframe>
+
+        <p>Cherry Waves – Deftones</p>
+        <iframe width="300" height="170" src="https://www.youtube.com/embed/SGj-ORoxD8U?si=2Mq0LAKQX4IZS004"></iframe>
+
+        <p>Mayonaise – The Smashing Pumpkins</p>
+        <iframe width="300" height="170" src="https://www.youtube.com/embed/Vbu_K41efvY?si=lIfPFf9mQ70V99-F"></iframe>
+
+        <p>Never Meant – American Football</p>
+        <iframe width="300" height="170" src="https://www.youtube.com/embed/p-SWkpGKdP8?si=YbypnUD9mCiIHL2P"></iframe>
+        `;
+    }
+
+    else if (mood === "nostalgia") {
+        hasil.innerHTML = "<b>Nostalgia</b>";
+        lagu.innerHTML = `
+        <p>Hey Jude – The Beatles</p>
+        <iframe width="300" height="170" src="https://www.youtube.com/embed/A_MjCqQoLLA"></iframe>
+
+        <p>American Pie – Don McLean</p>
+        <iframe width="300" height="170" src="https://www.youtube.com/embed/iX_TFkut1PM"></iframe>
+
+        <p>1979 – The Smashing Pumpkins</p>
+        <iframe width="300" height="170" src="https://www.youtube.com/embed/4aeETEoNfOg"></iframe>
+
+        <p>Imagine – John Lennon</p>
+        <iframe width="300" height="170" src="https://www.youtube.com/embed/YkgkThdzX-8"></iframe>
+        `;
+    }
+
+    else if (mood === "semangat") {
+        hasil.innerHTML = "<b>Semangat</b>";
+        lagu.innerHTML = `
+        <p>Don't Look Back in Anger – Oasis</p>
+        <iframe width="300" height="170" src="https://www.youtube.com/embed/r8OipmKFDeM"></iframe>
+
+        <p>Livin' On A Prayer – Bon Jovi</p>
+        <iframe width="300" height="170" src="https://www.youtube.com/embed/lDK9QqIzhwk"></iframe>
+
+        <p>Everlong – Foo Fighters</p>
+        <iframe width="300" height="170" src="https://www.youtube.com/embed/eBG7P-K-r1Y"></iframe>
+
+        <p>Basket Case – Green Day</p>
+        <iframe width="300" height="170" src="https://www.youtube.com/embed/NUTGr5t3MoY"></iframe>
+        `;
+    }
+
+    else {
+        hasil.innerHTML = "Silakan pilih mood terlebih dahulu.";
+        lagu.innerHTML = "";
+    }
+}
+</script>
+
+</body>
+</html>
